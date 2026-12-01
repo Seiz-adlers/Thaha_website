@@ -1,26 +1,168 @@
-@import "tailwindcss";
+/* Explicit source base (relative to this file) so class scanning never depends on the shell's cwd/drive-letter casing. */
+@import "tailwindcss" source("../");
+
+/* ── Design tokens (derived from the Thaha logo: deep navy, gold, white) ── */
+@theme {
+  --color-ink: #010f2e;          /* deepest navy — logo background */
+  --color-navy-900: #04163d;
+  --color-navy-800: #0a2150;
+  --color-navy-700: #143066;
+  --color-navy-600: #1f3f7c;
+  --color-gold-300: #f0d48a;
+  --color-gold-400: #e4bd55;
+  --color-gold-500: #d4a62e;     /* logo gold, toned for UI */
+  --color-gold-600: #b48a1f;
+  --color-gold-700: #8a6814;     /* gold for text on light surfaces (AA) */
+  --color-limestone: #f5f2ea;
+  --color-travertine: #e9e3d6;
+  --color-chalk: #fbfaf6;
+  --color-basalt: #1a2130;
+  --color-stone: #5f6878;
+  --color-mist: #a7b0c0;
+
+  --font-display: var(--font-cormorant), "Georgia", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --header-h: 76px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-limestone);
+  color: var(--color-basalt);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
+::selection {
+  background: var(--color-gold-400);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Typography helpers ── */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.font-display,
+.display {
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+}
+
+.gold-rule {
+  display: inline-block;
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  vertical-align: middle;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(100deg, #f3dc95 0%, #d4a62e 45%, #f0d48a 70%, #b48a1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle grain over dark sections for a tactile, mineral feel */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Reveal-on-scroll motion ── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.reveal-img {
+  clip-path: inset(8% 8% 8% 8%);
+  transition: clip-path 1.1s var(--ease-out-soft);
+  transition-delay: var(--d, 0ms);
+}
+.reveal-img.is-in {
+  clip-path: inset(0 0 0 0);
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.hero-zoom { animation: hero-zoom 2.4s var(--ease-out-soft) both; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.9s var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .reveal-img { opacity: 1; transform: none; clip-path: none; transition: none; }
+  .hero-zoom, .rise, .marquee { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* Hide scrollbars on horizontal rails while keeping them scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Native details accordion marker reset */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+/* Number input: remove spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }

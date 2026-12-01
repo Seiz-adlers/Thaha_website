@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Thaha Enterprises — website
 
-## Getting Started
+Next.js 15 (App Router) + Tailwind CSS v4. Fully static, with no backend: enquiries go to WhatsApp, and email is the fallback.
 
-First, run the development server:
-
+## Run locally
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy (Vercel)
+1. Push this folder to a Git repo and import it in Vercel. If the repo root is the parent folder, set **Root Directory** to `web`.
+2. Add the env var `NEXT_PUBLIC_SITE_URL=https://your-domain` (used for canonical URLs, sitemap and structured data).
+3. Add the custom domain in Vercel and point DNS at it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
+| What | File |
+|---|---|
+| All page copy, SEO titles, FAQs, testimonials | `src/data/copy.ts` |
+| Cobble rate card (from THAHA ENT RATES.xlsx) | `src/data/pricing.ts` |
+| Phone, WhatsApp, email, nav, category → photo mapping, project gallery | `src/data/site.ts` |
+| Photo registry (paths, sizes, alt text) | `src/data/images.ts` |
+| Enhanced photos (WebP) | `public/images/<category>/` |
+| Design tokens (colours, fonts, motion) | `src/app/globals.css` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Before launch
+- Testimonials in `copy.ts` are **samples** (`sample: true`, shown with a "Sample" badge). Replace them with real client quotes, or delete the `<Testimonials />` section in `src/app/page.tsx`.
+- Confirm the Kallalli Sira machine-cut, flamed and bush-hammer rates. They are identical to Multi Red in the source sheet.
+- Confirm the swatch photos for Multi Red, Kallalli Sira and Magadi Red (`stoneMedia` in `site.ts`).
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Local production check alongside `npm run dev`
+```bash
+NEXT_DIST_DIR=.next-prod npm run build && NEXT_DIST_DIR=.next-prod npx next start -p 3100
+```
