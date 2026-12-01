@@ -24,7 +24,7 @@ const channels = [
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow={contact.eyebrow} title={contact.title} body={contact.body} image="cobbles/fan-pattern-lawn" />
+      <PageHero eyebrow={contact.eyebrow} title={contact.title} body={contact.body} image="landscape/stepping-slab-path" accent="moss" pattern="grass" />
 
       <section className="py-16 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">

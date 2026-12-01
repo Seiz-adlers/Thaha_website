@@ -4,6 +4,8 @@ import { img, type ImgKey } from "@/data/images";
 import { waLink } from "@/data/site";
 import { Plus, Quote } from "./icons";
 import Reveal from "./Reveal";
+import { accentCycle, accents } from "@/data/accents";
+import { PatternArt } from "./stone-art";
 import { Button, Container, SectionHeading } from "./ui";
 
 export function FaqList({ items, dark = false }: { items: { q: string; a: string }[]; dark?: boolean }) {
@@ -37,8 +39,9 @@ export function Testimonials() {
         <SectionHeading eyebrow="Client voices" title="Trusted on site, project after project" align="center" />
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
-            <Reveal key={i} delay={i * 90} className="flex h-full flex-col rounded-md border border-ink/8 bg-limestone p-8 sm:p-9">
-              <Quote className="size-9 text-gold-500" />
+            <Reveal key={i} delay={i * 90} className={`relative flex h-full flex-col overflow-hidden rounded-md border border-ink/8 p-8 sm:p-9 ${accents[accentCycle[i % accentCycle.length]].soft}`}>
+              <span className={`absolute inset-x-0 top-0 h-1 ${accents[accentCycle[i % accentCycle.length]].bg}`} aria-hidden />
+              <Quote className={`size-9 ${accents[accentCycle[i % accentCycle.length]].text}`} />
               <p className="display mt-6 flex-1 text-[1.45rem] leading-snug text-ink">“{t.quote}”</p>
               <div className="mt-8 flex items-center justify-between gap-4 border-t border-ink/10 pt-5">
                 <div>
@@ -70,16 +73,19 @@ export function CtaBand({
 }) {
   const i = img[image];
   return (
-    <section className="grain relative overflow-hidden bg-ink py-24 text-chalk sm:py-32">
-      <Image src={i.src} alt="" fill sizes="100vw" className="object-cover opacity-30" />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/50" aria-hidden />
+    <section className="mesh-clay mesh-animate grain relative overflow-hidden py-24 text-chalk sm:py-32">
+      <Image src={i.src} alt="" fill sizes="100vw" className="object-cover opacity-25 mix-blend-luminosity" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#2a120a] via-[#2a120a]/80 to-transparent" aria-hidden />
+      <Reveal replay variant="none" className="pointer-events-none absolute -right-16 top-1/2 hidden size-[560px] -translate-y-1/2 text-gold-300/70 md:block">
+        <PatternArt kind="circle" animate="view" className="size-full" />
+      </Reveal>
       <Container className="relative">
         <Reveal className="max-w-2xl">
-          <p className="eyebrow flex items-center gap-3 text-gold-400">
+          <p className="eyebrow flex items-center gap-3 text-gold-300">
             <span className="gold-rule" /> Free consultation
           </p>
           <h2 className="display mt-5 text-[2.6rem] sm:text-6xl">{title}</h2>
-          <p className="mt-6 text-lg leading-relaxed text-mist">{body}</p>
+          <p className="mt-6 text-lg leading-relaxed text-chalk/75">{body}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Button href="/contact">Request a quotation</Button>
             <Button

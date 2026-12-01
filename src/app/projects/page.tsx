@@ -18,7 +18,9 @@ export default function ProjectsPage() {
         eyebrow="Projects"
         title="Stone, in place"
         body="Driveways, courtyards, facades and gardens. Every photograph here is our own work, supplied and installed by Thaha Enterprises."
-        image="cobbles/driveway-circle-pattern"
+        image="cobbles/black-cobble-paving"
+        accent="slate"
+        pattern="circle"
       />
       <section className="py-16 sm:py-24">
         <Container>

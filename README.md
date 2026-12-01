@@ -22,6 +22,9 @@ npm run dev          # http://localhost:3000
 | Photo registry (paths, sizes, alt text) | `src/data/images.ts` |
 | Enhanced photos (WebP) | `public/images/<category>/` |
 | Design tokens (colours, fonts, motion) | `src/app/globals.css` |
+| Mineral accent per product family and stone swatch colours | `src/data/accents.ts` |
+| Pattern Book entries (name, photo, copy) | `src/data/patterns.ts` |
+| Pattern line art, strata edge, laying-setts animation | `src/components/stone-art.tsx` |
 
 ## Before launch
 - Testimonials in `copy.ts` are **samples** (`sample: true`, shown with a "Sample" badge). Replace them with real client quotes, or delete the `<Testimonials />` section in `src/app/page.tsx`.

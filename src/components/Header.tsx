@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { categories } from "@/data/copy";
 import { img } from "@/data/images";
 import { categoryMedia, nav, site, waLink } from "@/data/site";
-import { ArrowRight, ChevronDown, Close, Menu, Phone, WhatsApp } from "./icons";
+import { ArrowRight, ChevronDown, Close, Home, Menu, Phone, WhatsApp } from "./icons";
 import Logo from "./Logo";
 
 export default function Header() {
@@ -49,7 +49,18 @@ export default function Header() {
       <div className="mx-auto flex h-[var(--header-h)] max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-0 lg:flex xl:gap-1">
+          <Link
+            href="/"
+            aria-label="Home"
+            aria-current={pathname === "/" ? "page" : undefined}
+            onMouseEnter={() => setMega(false)}
+            className={`mr-1 grid size-9 place-items-center rounded-full border transition-colors ${
+              pathname === "/" ? "border-gold-500/50 text-gold-400" : "border-white/15 text-chalk/85 hover:border-gold-400 hover:text-gold-300"
+            }`}
+          >
+            <Home className="size-[17px]" />
+          </Link>
           {nav.map((item) =>
             item.href === "/products" ? (
               <div key={item.href} className="relative" onMouseEnter={() => setMega(true)}>
@@ -57,7 +68,7 @@ export default function Header() {
                   href={item.href}
                   aria-expanded={mega}
                   onFocus={() => setMega(true)}
-                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.9rem] font-medium transition-colors ${
+                  className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.86rem] xl:px-4 xl:text-[0.9rem] font-medium transition-colors ${
                     isActive(item.href) ? "text-gold-400" : "text-chalk/85 hover:text-chalk"
                   }`}
                 >
@@ -70,7 +81,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 onMouseEnter={() => setMega(false)}
-                className={`relative rounded-full px-4 py-2 text-[0.9rem] font-medium transition-colors ${
+                className={`relative whitespace-nowrap rounded-full px-2.5 py-2 text-[0.86rem] xl:px-4 xl:text-[0.9rem] font-medium transition-colors ${
                   isActive(item.href) ? "text-gold-400" : "text-chalk/85 hover:text-chalk"
                 }`}
               >
@@ -89,7 +100,7 @@ export default function Header() {
           </a>
           <Link
             href="/contact"
-            className="hidden min-h-11 items-center gap-2 rounded-full bg-gold-500 px-5 text-[0.88rem] font-semibold text-ink transition-colors hover:bg-gold-400 sm:inline-flex"
+            className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-gold-500 px-5 text-[0.88rem] font-semibold text-ink transition-colors hover:bg-gold-400 sm:inline-flex"
           >
             Get a Quote
           </Link>
@@ -154,6 +165,14 @@ export default function Header() {
       >
         <nav aria-label="Mobile" className="flex min-h-full flex-col px-5 pb-10 pt-6 sm:px-8">
           <ul className="divide-y divide-white/8">
+            <li className={open ? "rise" : ""} style={{ ["--d" as string]: "30ms" }}>
+              <Link href="/" className="flex items-center justify-between py-4">
+                <span className={`display flex items-center gap-3 text-[2rem] ${pathname === "/" ? "text-gold-400" : "text-chalk"}`}>
+                  <Home className="size-6" /> Home
+                </span>
+                <ArrowRight className="size-5 text-gold-500" />
+              </Link>
+            </li>
             {nav.map((item, i) => (
               <li key={item.href} className={open ? "rise" : ""} style={{ ["--d" as string]: `${60 + i * 50}ms` }}>
                 <Link href={item.href} className="flex items-center justify-between py-4">

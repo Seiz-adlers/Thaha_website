@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow={about.eyebrow} title={about.title} image="cladding/arched-verandah" />
+      <PageHero eyebrow={about.eyebrow} title={about.title} image="cladding/arched-verandah" accent="sand" pattern="rubble" />
 
       <section className="py-20 sm:py-28">
         <Container className="grid items-start gap-14 lg:grid-cols-2 lg:gap-20">

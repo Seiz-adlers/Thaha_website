@@ -12,6 +12,17 @@ import { categories } from "@/data/copy";
 import { img } from "@/data/images";
 import { fromPrice, inr } from "@/data/pricing";
 import { categoryMedia, site, waLink } from "@/data/site";
+import { accents, categoryAccent } from "@/data/accents";
+import type { PatternKind } from "@/components/stone-art";
+
+const categoryPattern: Record<string, PatternKind> = {
+  "cobbles-pavers": "fan",
+  "wall-cladding": "mosaic",
+  "landscape-pebbles": "hex",
+  "slabs-kerbs-steps": "bands",
+  "stone-furniture": "rubble",
+  "custom-stone": "circle",
+};
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -39,6 +50,8 @@ export default async function CategoryPage({ params }: Params) {
   const c = categories[idx];
   const media = categoryMedia[slug];
   const isCobbles = slug === "cobbles-pavers";
+  const ak = categoryAccent[slug] ?? "gold";
+  const a = accents[ak];
   const others = categories.filter((x) => x.slug !== slug).slice(0, 3);
 
   const breadcrumb = {
@@ -53,7 +66,7 @@ export default async function CategoryPage({ params }: Params) {
 
   return (
     <>
-      <PageHero eyebrow={`Products · 0${idx + 1}`} title={c.name} body={c.tagline} image={media.cover}>
+      <PageHero eyebrow={`Products · 0${idx + 1}`} title={c.name} body={c.tagline} image={media.cover} accent={ak} pattern={categoryPattern[slug]} strataFill="var(--color-chalk)">
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <Button href={`/contact?product=${encodeURIComponent(c.name)}`}>Request a quote</Button>
           {isCobbles ? (
@@ -90,11 +103,11 @@ export default async function CategoryPage({ params }: Params) {
               ))}
             </Reveal>
             <Reveal delay={160} className="mt-10">
-              <h3 className="eyebrow text-gold-700">Applications</h3>
+              <h3 className={`eyebrow ${a.text}`}>Applications</h3>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {c.applications.map((a) => (
-                  <li key={a} className="flex items-start gap-3 text-ink">
-                    <Check className="mt-0.5 size-5 shrink-0 text-gold-600" /> {a}
+                {c.applications.map((app) => (
+                  <li key={app} className="flex items-start gap-3 text-ink">
+                    <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-chalk ${a.bg}`}><Check className="size-3.5" /></span> {app}
                   </li>
                 ))}
               </ul>
@@ -102,23 +115,23 @@ export default async function CategoryPage({ params }: Params) {
           </div>
 
           <aside className="space-y-5 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-            <Reveal className="rounded-md border border-ink/8 bg-chalk p-7 sm:p-8">
-              <h3 className="eyebrow text-gold-700">Available finishes</h3>
+            <Reveal className={`rounded-md border p-7 sm:p-8 ${a.soft} ${a.ring}`}>
+              <h3 className={`eyebrow ${a.text}`}>Available finishes</h3>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {c.finishes.map((f) => (
-                  <li key={f} className="rounded-full bg-travertine px-3.5 py-1.5 text-sm font-medium text-ink">{f}</li>
+                  <li key={f} className="rounded-full bg-chalk px-3.5 py-1.5 text-sm font-medium text-ink shadow-[0_1px_0_rgba(1,15,46,.06)]">{f}</li>
                 ))}
               </ul>
-              <h3 className="eyebrow mt-8 text-gold-700">Highlights</h3>
+              <h3 className={`eyebrow mt-8 ${a.text}`}>Highlights</h3>
               <ul className="mt-5 space-y-3">
                 {c.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-3 text-[0.95rem] text-ink">
-                    <span className="mt-2 size-1.5 shrink-0 rotate-45 bg-gold-500" /> {h}
+                    <span className={`mt-2 size-1.5 shrink-0 rotate-45 ${a.bg}`} /> {h}
                   </li>
                 ))}
               </ul>
             </Reveal>
-            <Reveal delay={100} className="grain rounded-md bg-ink p-7 text-chalk sm:p-8">
+            <Reveal delay={100} className="mesh-ink grain rounded-md p-7 text-chalk sm:p-8">
               <p className="eyebrow text-gold-400">Pricing</p>
               {isCobbles ? (
                 <>
@@ -185,7 +198,8 @@ export default async function CategoryPage({ params }: Params) {
                     <div className="relative aspect-[4/3] overflow-hidden rounded-[4px]">
                       <Image src={cv.src} alt={cv.alt} fill sizes="(min-width:768px) 30vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                     </div>
-                    <h3 className="mt-5 flex items-center justify-between text-xl font-semibold text-ink">
+                    <span className={`mt-5 block h-1 w-10 rounded-full transition-all duration-500 group-hover:w-20 ${accents[categoryAccent[o.slug] ?? "gold"].bg}`} />
+                    <h3 className="mt-4 flex items-center justify-between text-xl font-semibold text-ink">
                       {o.name} <ArrowRight className="size-5 text-gold-700 transition-transform group-hover:translate-x-1" />
                     </h3>
                     <p className="mt-1 text-sm text-stone">{o.tagline}</p>

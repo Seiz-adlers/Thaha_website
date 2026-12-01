@@ -23,6 +23,7 @@ export function waLink(message?: string) {
 export const nav = [
   { href: "/products", label: "Products" },
   { href: "/price-estimator", label: "Price Estimator" },
+  { href: "/patterns", label: "Pattern Book" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -31,8 +32,9 @@ export const nav = [
 /** Visuals per product category (copy lives in copy.ts). */
 export const categoryMedia: Record<string, { cover: ImgKey; gallery: ImgKey[] }> = {
   "cobbles-pavers": {
-    cover: "cobbles/fan-pattern-courtyard",
+    cover: "cobbles/banded-pathway",
     gallery: [
+      "cobbles/fan-pattern-courtyard",
       "cobbles/driveway-porch",
       "cobbles/nested-squares",
       "cobbles/driveway-circle-pattern",
@@ -40,7 +42,6 @@ export const categoryMedia: Record<string, { cover: ImgKey; gallery: ImgKey[] }>
       "cobbles/two-tone-squares",
       "cobbles/black-cobble-lawn",
       "cobbles/red-cobble-paving",
-      "cobbles/banded-pathway",
       "cobbles/fan-pattern-lawn",
       "cobbles/cross-circle-pattern",
       "cobbles/pathway-with-kerb",
@@ -101,8 +102,9 @@ export const categoryMedia: Record<string, { cover: ImgKey; gallery: ImgKey[] }>
     ],
   },
   "custom-stone": {
-    cover: "structures/stone-gazebo",
+    cover: "landscape/cobble-circle",
     gallery: [
+      "structures/stone-gazebo",
       "cladding/mosaic-pattern-wall",
       "cobbles/cross-circle-pattern",
       "landscape/stone-circle",

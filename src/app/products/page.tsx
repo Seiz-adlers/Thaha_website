@@ -22,7 +22,9 @@ export default function ProductsPage() {
         eyebrow="Products"
         title="Natural stone, from yard to site"
         body="Granite cobbles, cladding, slabs, kerbs, landscape stone and furniture. Choose supply only, or let our teams install it for you."
-        image="cobbles/nested-squares"
+        image="material/grey-cobbles-crate"
+        accent="terracotta"
+        pattern="mosaic"
       />
 
       <section className="py-20 sm:py-28">

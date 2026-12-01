@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero eyebrow="Legal" title="Privacy Policy" image="material/grey-cobble-stock" />
+      <PageHero eyebrow="Legal" title="Privacy Policy" image="material/grey-cobble-stock" accent="granite" pattern="bands" />
       <section className="py-16 sm:py-24">
         <Container>
           <div className="max-w-3xl space-y-8 text-[1.02rem] leading-relaxed text-stone [&_h2]:display [&_h2]:text-3xl [&_h2]:text-ink">

@@ -19,7 +19,9 @@ export default function EstimatorPage() {
         eyebrow="Cobblestone Estimator"
         title="Know your cost in a minute"
         body={`Pick a stone, finish, size and thickness, enter your area, and see an instant estimate. Granite cobbles from ${inr(fromPrice())} per sq ft.`}
-        image="cobbles/two-tone-squares"
+        image="material/black-cobble-layout"
+        accent="slate"
+        pattern="squares"
       />
 
       <section className="py-14 sm:py-20">

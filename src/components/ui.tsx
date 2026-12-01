@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { img, type ImgKey } from "@/data/images";
 import { ArrowRight, WhatsApp } from "./icons";
 import Reveal from "./Reveal";
+import { accents, type AccentKey } from "@/data/accents";
+import { PatternArt, Strata, type PatternKind } from "./stone-art";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12 ${className}`}>{children}</div>;
@@ -64,7 +66,7 @@ export function Button({ href, children, variant = "gold", className = "", exter
     "outline-dark": "border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-chalk",
     whatsapp: "bg-[#1fa855] text-white hover:bg-[#1b9a4d]",
   };
-  const cls = `group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 py-3 text-[0.92rem] font-semibold tracking-wide transition-all duration-300 ${styles[variant]} ${className}`;
+  const cls = `group inline-flex min-h-12 whitespace-nowrap items-center justify-center gap-2.5 rounded-full px-6 py-3 text-[0.92rem] font-semibold tracking-wide transition-all duration-300 ${styles[variant]} ${className}`;
   const content = (
     <>
       {icon === "whatsapp" && <WhatsApp className="size-[18px]" />}
@@ -128,21 +130,40 @@ export function PageHero({
   body,
   image,
   children,
+  accent = "gold",
+  pattern = "fan",
+  strataFill = "var(--color-limestone)",
 }: {
   eyebrow: string;
   title: ReactNode;
   body?: ReactNode;
   image: ImgKey;
   children?: ReactNode;
+  accent?: AccentKey;
+  pattern?: PatternKind;
+  strataFill?: string;
 }) {
   const i = img[image];
+  const a = accents[accent];
   return (
-    <section className="grain relative overflow-hidden bg-ink pb-16 pt-[calc(var(--header-h)+3.5rem)] text-chalk sm:pb-24 sm:pt-[calc(var(--header-h)+5rem)]">
-      <Image src={i.src} alt="" fill priority sizes="100vw" className="hero-zoom object-cover opacity-35" />
-      <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/75 to-ink" aria-hidden />
+    <section className="mesh-ink mesh-animate grain relative overflow-hidden pb-24 pt-[calc(var(--header-h)+3.5rem)] text-chalk sm:pb-32 sm:pt-[calc(var(--header-h)+5rem)]">
+      <Image src={i.src} alt="" fill priority sizes="100vw" className="hero-zoom object-cover opacity-30 mix-blend-luminosity" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/70 to-ink/30" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" aria-hidden />
+      <div
+        className={`pointer-events-none absolute -right-10 top-0 hidden h-full w-[50%] opacity-45 [mask-image:linear-gradient(to_left,black_30%,transparent)] md:block ${accent === "gold" ? "text-gold-400" : a.textOnDark}`}
+        aria-hidden
+      >
+        <PatternArt kind={pattern} className="size-full" strokeWidth={1.2} />
+      </div>
+      <span className={`absolute left-0 top-[var(--header-h)] h-1 w-24 sm:w-40 ${a.bg}`} aria-hidden />
+      <Strata fill={strataFill} />
       <Container className="relative">
         <div className="rise max-w-3xl">
-          <Eyebrow tone="light">{eyebrow}</Eyebrow>
+          <p className={`eyebrow flex items-center gap-3 ${accent === "gold" ? "text-gold-400" : a.textOnDark}`}>
+            <span className="gold-rule" aria-hidden />
+            {eyebrow}
+          </p>
           <h1 className="display mt-6 text-[2.8rem] sm:text-6xl lg:text-7xl">{title}</h1>
           {body && <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">{body}</p>}
           {children}
