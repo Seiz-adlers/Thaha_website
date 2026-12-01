@@ -1,4 +1,4 @@
-# Thaha Enterprises — website
+# Thaha Enterprises - website
 
 Next.js 15 (App Router) + Tailwind CSS v4. Fully static, with no backend: enquiries go to WhatsApp, and email is the fallback.
 
