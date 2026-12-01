@@ -53,6 +53,7 @@ const jsonLd = {
   description: seo.description,
   url: site.url,
   telephone: site.phone,
+  sameAs: [site.instagram],
   email: site.email,
   foundingDate: String(site.since),
   image: `${site.url}/images/cobbles/fan-pattern-courtyard.webp`,

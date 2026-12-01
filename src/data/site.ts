@@ -10,6 +10,8 @@ export const site = {
   phoneHref: "tel:+919845116470",
   whatsapp: "919845116470",
   email: "thahaenterprisesblr@gmail.com",
+  instagram: "https://www.instagram.com/thahaenterprises.off/",
+  instagramHandle: "@thahaenterprises.off",
   city: "Bengaluru, Karnataka",
   region: "Karnataka",
   country: "IN",
